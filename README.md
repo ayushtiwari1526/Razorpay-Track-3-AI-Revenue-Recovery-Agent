@@ -1,396 +1,416 @@
 # 🤖 AI Revenue Recovery Agent
 
-### Razorpay Hiring Track 3 — Major Project
+An AI-powered payment recovery system that automatically analyzes failed payments, predicts recovery probability, selects an appropriate recovery strategy, generates Razorpay Payment Links, and tracks successful payment recovery.
 
-An AI-powered payment recovery system that analyzes failed payments, predicts the probability of successful recovery, recommends the best recovery action, and generates Razorpay Payment Links for payment recovery.
-
----
-
-## 🚀 Project Overview
-
-Failed payments can result in significant revenue loss for businesses.
-
-Instead of simply marking a payment as failed, this project uses **Machine Learning and Generative AI** to analyze the failed payment and determine the most suitable recovery strategy.
-
-The system combines:
-
-- Machine Learning
-- Cohere AI
-- Policy-based decision making
-- Razorpay Payment Links
-- Razorpay Webhooks
-- FastAPI
-- SQLAlchemy
-- SQLite
-- HTML/CSS/JavaScript
-
-The goal is to automate the complete journey from **payment failure to payment recovery**.
+This project was developed as part of the **Razorpay Hiring Challenge – Track 3: AI Revenue Recovery Agent**.
 
 ---
 
 ## 🎯 Problem Statement
 
-When an online payment fails, businesses often need to manually follow up with customers.
+Failed payments can result in significant revenue loss for businesses.
 
-A traditional workflow looks like:
+A payment failure may happen because of:
+
+- Bank declined transactions
+- Insufficient funds
+- Expired cards
+- Network errors
+- Other payment-related issues
+
+Manually handling every failed payment is inefficient and does not provide a personalized recovery strategy.
+
+The goal of this project is to build an intelligent system that can automatically:
+
+1. Detect failed payments
+2. Analyze payment failure information
+3. Predict the probability of successful recovery
+4. Use AI to recommend a recovery action
+5. Validate the action using business policies
+6. Generate a Razorpay Payment Link when required
+7. Track the retry/payment result
+8. Mark the payment as recovered after successful payment
+
+---
+
+## 💡 Solution
+
+The **AI Revenue Recovery Agent** combines Machine Learning, Cohere AI, Razorpay APIs, webhooks, and a backend database to automate the payment recovery lifecycle.
+
+The system follows this flow:
 
 ```text
 Customer Payment
        ↓
-Payment Failed
-       ↓
-Manual Follow-up
-       ↓
-Customer May or May Not Pay
-
-This can lead to:
-
-Revenue leakage
-Delayed recovery
-Manual operational effort
-Inconsistent recovery decisions
-
-This project attempts to automate that recovery process using AI and payment infrastructure.
-
-💡 Proposed Solution
-
-The AI Revenue Recovery Agent follows an intelligent recovery workflow:
-
-Payment Failed
+Payment Failure
        ↓
 Razorpay Webhook
        ↓
-Machine Learning Prediction
+ML Recovery Prediction
        ↓
 Cohere AI Analysis
        ↓
-Policy Validation
+Recovery Strategy
        ↓
-Recovery Action
+Policy Validation
        ↓
 Razorpay Payment Link
        ↓
 Customer Retries Payment
        ↓
-Razorpay Webhook
+Payment Successful
        ↓
-Signature Verification
+payment_link.paid Webhook
        ↓
 Database Update
        ↓
-RECOVERED
+Payment RECOVERED
        ↓
 Dashboard Updated
 ```
 
-🔄 Project Flow
+---
 
-The complete system works through the following stages:
+## 🚀 Key Features
 
-1. Payment Failure
+### 💳 Payment Failure Detection
 
-A customer's payment fails through Razorpay.
+The system receives payment failure events through Razorpay webhooks.
 
-2. Webhook Detection
+### 🧠 Machine Learning Prediction
 
-Razorpay sends a payment.failed event to the backend.
+A trained Machine Learning model analyzes payment-related information and predicts the likelihood of recovery.
 
-3. Machine Learning Prediction
+### 🤖 Cohere AI Analysis
 
-The trained ML model analyzes the failed payment and predicts its recovery probability.
+Cohere AI is used to analyze the payment failure context and provide an intelligent recovery recommendation.
 
-4. Cohere AI Analysis
+The AI considers information such as:
 
-Cohere AI analyzes the payment context and ML prediction to recommend an appropriate recovery action.
+- Failure reason
+- Payment method
+- Recovery probability
+- Customer/payment context
 
-5. Policy Validation
+### 📋 Policy Engine
 
-The policy engine validates whether the recommended action is allowed.
+Before executing an AI recommendation, the system validates the action against predefined business policies.
 
-6. Recovery Action
+### 🔗 Automatic Payment Link Generation
 
-If the final action is PAYMENT_LINK, the backend creates a new Razorpay Payment Link.
+For suitable recovery cases, the system generates a Razorpay Payment Link that can be used by the customer to retry the payment.
 
-7. Customer Retry
+### 🔔 Razorpay Webhooks
 
-The customer retries the payment using the generated recovery link.
+The system handles payment events such as:
 
-8. Successful Payment
+```text
+payment.failed
+payment_link.paid
+```
 
-The customer completes the payment successfully.
+### 📊 Recovery Dashboard
 
-9. Webhook Verification
+The dashboard displays:
 
-Razorpay sends a payment_link.paid webhook to the backend.
+- Total recovered revenue
+- Failed payments
+- Recovered payments
+- Recovery rate
+- Recent payment recovery activities
+- ML recovery probability
+- AI action
+- Final recovery action
+- Payment status
 
-10. Database Update
+---
 
-After successful signature verification, the payment is marked as RECOVERED.
+# 🧠 Machine Learning Model
 
-11. Dashboard Update
+The project includes a Machine Learning based recovery prediction component.
 
-The recovered amount and recovery metrics are updated on the dashboard.
+## Training Process
 
-🔥 Key Features
-💳 Razorpay payment integration
-❌ Failed payment detection
-🧠 ML-based recovery probability prediction
-🤖 Cohere AI analysis
-🎯 AI-based recovery action recommendation
-🛡️ Policy-based action validation
-🔗 Automatic Razorpay Payment Link generation
-🔔 Razorpay webhook integration
-🔐 HMAC-SHA256 webhook signature verification
-💾 Payment lifecycle tracking
-📊 Recovery dashboard
-💰 Recovered revenue tracking
-📈 Recovery rate calculation
-🧠 Machine Learning Model
+The model is trained using a payment recovery dataset containing payment-related features and recovery outcomes.
 
-The Machine Learning component is responsible for predicting how likely a failed payment is to be recovered.
+The training workflow is:
 
-Model Creation and Training
-
-The model is trained using historical payment-related data containing relevant payment features and recovery outcomes.
-
-The general training workflow is:
-
-Historical Payment Dataset
+```text
+Payment Recovery Dataset
           ↓
-Feature Preparation
+Data Preparation
+          ↓
+Feature Processing
           ↓
 Model Training
           ↓
-Model Validation
+Model Evaluation
           ↓
-Trained Model
+Trained Recovery Model
           ↓
-Model Saved using Joblib
+Model Serialization
+          ↓
+recovery_model.joblib
+```
 
-The trained model is then loaded by the backend whenever a failed payment needs to be analyzed.
+The trained model is saved using **Joblib** and loaded by the backend when a failed payment needs to be analyzed.
 
-Model Input
+### Prediction
 
-The model uses relevant payment-related features such as:
+When a payment fails, the backend sends the relevant payment information to the trained model.
 
-Payment amount
-Payment method
-Failure reason
-Customer/payment characteristics available in the dataset
-Model Output
-
-The model produces:
-
-Recovery probability
-Recovery prediction
+The model returns a recovery probability which is used as one of the inputs for the recovery decision.
 
 Example:
 
+```text
 Recovery Probability: 89.83%
 Prediction: RECOVERABLE
+```
 
-The recovery probability represents how likely the system estimates that the failed payment can be successfully recovered.
+---
 
-🤖 Cohere AI
+# 🤖 Cohere AI Integration
 
-Machine Learning provides the recovery probability, but probability alone is not enough to decide what action should be taken.
+After the Machine Learning prediction, the system uses Cohere AI for higher-level reasoning.
 
-Cohere AI is therefore used as the reasoning layer of the system.
-
-The payment context and ML prediction are provided to Cohere.
-
-Cohere generates:
-
-Diagnosis
-Recommended Action
-Confidence
-Reasoning
+The AI receives the relevant payment context and determines an appropriate recovery strategy.
 
 Example:
 
+```text
+Payment Failure
+       ↓
+ML Recovery Probability
+       ↓
+Cohere AI Analysis
+       ↓
+Recommended Recovery Action
+```
+
+Possible recovery actions include:
+
+```text
+PAYMENT_LINK
+SEND_REMINDER
+UPDATE_PAYMENT_METHOD
+RETRY_LATER
+ESCALATE
+```
+
+The AI also provides:
+
+- Recommended action
+- Confidence
+- Reasoning/diagnosis
+
+This makes the recovery system more intelligent than relying only on a fixed rule-based approach.
+
+---
+
+# 🔄 Complete Project Flow
+
+## 1. Payment Failure
+
+A test payment is initiated through Razorpay Test Mode.
+
+The payment is intentionally failed.
+
+Razorpay sends the failure event to the backend.
+
+```text
+Customer
+   ↓
+Razorpay Payment
+   ↓
+Payment Failed
+   ↓
+payment.failed Webhook
+```
+
+---
+
+## 2. Webhook Detection
+
+The backend receives the Razorpay webhook and verifies the webhook signature.
+
+```text
+Razorpay
+   ↓
+Webhook
+   ↓
+Signature Verification
+   ↓
+Valid Event
+```
+
+This prevents unauthorized webhook requests from being processed.
+
+---
+
+## 3. ML Prediction
+
+The failed payment is passed to the trained recovery prediction model.
+
+The model calculates the probability that the payment can be recovered.
+
+Example:
+
+```text
+Recovery Probability: 89.83%
+Prediction: RECOVERABLE
+```
+
+---
+
+## 4. Cohere AI Analysis
+
+The payment information and ML prediction are then used by Cohere AI.
+
+The AI determines the most suitable recovery action.
+
+Example:
+
+```text
 Diagnosis:
-Payment was declined by the bank.
+Bank declined payment for a high-value customer.
 
 Recommended Action:
 PAYMENT_LINK
 
 Confidence:
 89.83%
+```
 
-Reason:
-The payment has a high probability of recovery,
-so providing a fresh payment link is a suitable action.
-🧩 ML + AI Decision Making
+---
 
-The Machine Learning model and Cohere AI have different responsibilities.
+## 5. Policy Validation
 
-Machine Learning
+The recommended action is passed through the policy engine.
 
-The ML model answers:
-
-How likely is this failed payment to be recovered?
-
-Example:
-
-Recovery Probability = 89.83%
-Prediction = RECOVERABLE
-Cohere AI
-
-Cohere answers:
-
-What recovery action should be considered and why?
-
-Example:
-
-Recommended Action = PAYMENT_LINK
-
-Therefore:
-
-Payment Data
-     ↓
-ML Model
-     ↓
-Recovery Probability
-     ↓
-Cohere AI
-     ↓
-Recommendation + Reasoning
-🛡️ Policy Engine
-
-The system does not blindly execute an AI recommendation.
-
-A policy layer is placed between AI decision-making and actual execution.
-
-ML Prediction
-      ↓
-Cohere Recommendation
-      ↓
+```text
+AI Recommendation
+       ↓
 Policy Engine
-      ↓
-Final Action
+       ↓
+Allowed / Not Allowed
+```
 
-The policy engine checks whether the recommended action is allowed according to the defined business rules.
+Only an allowed action is executed.
 
-This provides an additional control layer around the AI system and prevents an AI recommendation from being directly executed without validation.
+---
 
-💳 Razorpay Integration
+## 6. Recovery Payment Link
 
-Razorpay is used as the payment infrastructure for the recovery process.
+If the selected recovery strategy is `PAYMENT_LINK`, the system creates a Razorpay Payment Link.
 
-When the final action is:
-
-PAYMENT_LINK
-
-the backend creates a Razorpay Payment Link.
-
-The customer can then use this link to retry the payment.
-
-Recovery Flow
-Failed Payment
-      ↓
+```text
 AI Decision
-      ↓
+     ↓
+Policy Validation
+     ↓
 PAYMENT_LINK
-      ↓
+     ↓
 Razorpay Payment Link
-      ↓
-Customer
-      ↓
-Successful Payment
+```
 
-The project uses Razorpay Test Mode for demonstration and testing.
+The customer can then use the generated link to retry the payment.
 
-🔔 Razorpay Webhooks
+---
 
-Webhooks allow Razorpay to notify the backend when payment events occur.
+## 7. Successful Payment
 
-The project handles events such as:
+The customer retries the payment using the generated Razorpay Payment Link.
 
-payment.failed
+After a successful payment, Razorpay generates the:
+
+```text
 payment_link.paid
-Failed Payment
-Razorpay
-   ↓
-payment.failed
-   ↓
-FastAPI Webhook
-   ↓
-ML + Cohere Analysis
-   ↓
-Recovery Decision
-Successful Recovery
-Customer Pays
-      ↓
-Razorpay
-      ↓
-payment_link.paid
-      ↓
-FastAPI Webhook
-      ↓
-Signature Verification
-      ↓
-Database Update
-      ↓
+```
+
+webhook event.
+
+---
+
+## 8. Payment Recovery
+
+The backend receives the successful payment event.
+
+The corresponding payment record is updated:
+
+```text
+Status:
 RECOVERED
-🔐 Webhook Security
 
-Webhook requests are verified using HMAC-SHA256 signature verification.
+Recovered Amount:
+₹500
+```
 
-The backend:
+The dashboard is then updated with the latest recovery information.
 
-Receives the raw webhook request body.
-Uses the configured Razorpay webhook secret.
-Generates the expected signature.
-Compares it with the signature received from Razorpay.
-Processes the event only when the signatures match.
-Webhook Request
-       ↓
-Raw Request Body
-       ↓
-HMAC-SHA256
-       ↓
-Expected Signature
-       ↓
-Compare with Razorpay Signature
-       ↓
-Valid
-       ↓
-Process Event
+---
 
-Invalid signatures are rejected.
+# 📊 Dashboard
 
-📊 Dashboard
+The dashboard provides a centralized view of the payment recovery system.
 
-The project includes a dashboard for monitoring payment recovery.
+It displays:
 
-The dashboard provides information such as:
+- Total Recovered Revenue
+- Failed Payments
+- Recovered Payments
+- Recovery Rate
+- Recent Payment Recovery
+- Payment ID
+- Amount
+- Payment Method
+- Failure Reason
+- ML Probability
+- AI Action
+- Final Action
+- Status
 
-Total Recovered Revenue
-Failed Payments
-Recovered Payments
-Pending Recovery
-Escalated Payments
-Recovery Rate
-Payment Status
-Recovery Amount
-ML Recovery Probability
-AI Action
-Final Recovery Action
-🛠️ Technology Stack
-Technology	Purpose
-Python	Core programming language
-FastAPI	Backend API framework
-Machine Learning	Recovery probability prediction
-Cohere AI	AI analysis and recommendation
-Razorpay	Payment processing and Payment Links
-Razorpay Webhooks	Payment event notifications
-SQLAlchemy	Database ORM
-SQLite	Local database
-Joblib	ML model serialization
-HTML	Frontend structure
-CSS	Frontend styling
-JavaScript	Frontend interactions
-📁 Project Structure
+---
+
+# 🛠️ Technology Stack
+
+## Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+
+## Artificial Intelligence
+
+- Machine Learning
+- Cohere AI
+- Joblib
+
+## Payment Integration
+
+- Razorpay Test Mode
+- Razorpay Payment Links
+- Razorpay Webhooks
+
+## Frontend
+
+- HTML
+- CSS
+- JavaScript
+
+## Development Tools
+
+- VS Code
+- Git
+- GitHub
+- Uvicorn
+
+---
+
+# 📁 Project Structure
+
+```text
 AI-Revenue-Recovery-Agent/
 │
 ├── backend/
@@ -400,10 +420,15 @@ AI-Revenue-Recovery-Agent/
 │   ├── ai_service.py
 │   ├── policy_engine.py
 │   ├── razorpay_service.py
-│   └── webhook.py
+│   ├── webhook.py
+│   ├── test_ai_service.py
+│   ├── test_cohere.py
+│   ├── test_policy.py
+│   └── test_razorpay.py
 │
 ├── ml/
 │   ├── dataset/
+│   │   └── revenue_recovery_dataset_20000.csv
 │   ├── train_model.py
 │   ├── predict.py
 │   └── recovery_model.joblib
@@ -426,259 +451,337 @@ AI-Revenue-Recovery-Agent/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
-🧪 Live Demonstration
+```
 
-The project demonstrates the complete payment recovery lifecycle using Razorpay Test Mode.
+---
 
-1. Payment Failure
+# 🧪 Testing
 
-A test payment is initiated and intentionally failed.
-
-The Razorpay payment.failed webhook is received by the backend.
-
-2. ML Prediction
-
-The failed payment is analyzed by the trained Machine Learning model.
-
-Example:
-
-Recovery Probability: 89.83%
-Prediction: RECOVERABLE
-3. Cohere AI Analysis
-
-The payment context and ML prediction are analyzed by Cohere AI.
-
-The AI generates a diagnosis, recommended action, confidence, and reasoning.
-
-Example:
-
-Recommended Action: PAYMENT_LINK
-4. Recovery Payment Link
-
-Based on the final action, the backend automatically creates a Razorpay Payment Link.
-
-The customer can use this link to retry the payment.
-
-5. Successful Payment
-
-The customer successfully completes the recovery payment.
-
-Razorpay then sends the payment_link.paid webhook to the backend.
-
-6. Payment Recovered
-
-The backend verifies the webhook signature and updates the corresponding payment.
-
-Status: RECOVERED
-Recovered Amount: ₹500
-
-The recovered revenue and dashboard metrics are updated automatically.
-
-📸 Project Screenshots
-1. Revenue Recovery Dashboard
-
-The dashboard provides an overview of recovered revenue, failed payments, recovery rate, and recent payment recovery activities.
-
-<p align="center"> <img src="screenshots/01-dashboard.png" alt="Revenue Recovery Dashboard" width="90%"> </p>
-2. Failed Payment
-
-When a payment fails, the system receives the payment failure event through the Razorpay webhook.
-
-<p align="center"> <img src="screenshots/02-failed-payment.png" alt="Failed Payment" width="48%"> <img src="screenshots/03-failed-payment.png" alt="Razorpay Failed Payment" width="48%"> </p>
-3. AI-Based Payment Analysis
-
-The failed payment is analyzed using the ML recovery prediction model and Cohere AI to determine the most appropriate recovery strategy.
-
-<p align="center"> <img src="screenshots/04-ai-analysis.png" alt="AI-Based Payment Analysis" width="90%"> </p>
-4. Recovery Payment Link
-
-Based on the AI decision and policy validation, the system can automatically generate a Razorpay Payment Link for recovery.
-
-<p align="center"> <img src="screenshots/05-recovery-link.png" alt="Razorpay Recovery Payment Link" width="90%"> </p>
-5. Successful Payment
-
-The customer retries the payment using the generated Razorpay Payment Link.
-
-<p align="center"> <img src="screenshots/06-payment-success.png" alt="Successful Payment" width="90%"> </p>
-6. Payment Recovered
-
-After successful payment, Razorpay sends the payment_link.paid webhook and the system updates the payment status to RECOVERED.
-
-<p align="center"> <img src="screenshots/07-recovered-dashboard.png" alt="Payment Recovered Dashboard" width="48%"> <img src="screenshots/08-recovered-dashboard.png" alt="Updated Recovery Dashboard" width="48%"> </p>
-🔄 Complete Example
-
-A complete payment recovery scenario:
-
-Customer Payment
-       ↓
-Payment Failed
-       ↓
-payment.failed Webhook
-       ↓
-ML Model
-       ↓
-Recovery Probability = 89.83%
-       ↓
-Prediction = RECOVERABLE
-       ↓
-Cohere AI
-       ↓
-Recommended Action = PAYMENT_LINK
-       ↓
-Policy Validation
-       ↓
-Razorpay Payment Link Created
-       ↓
-Customer Retries Payment
-       ↓
-Payment Successful
-       ↓
-payment_link.paid Webhook
-       ↓
-HMAC-SHA256 Signature Verification
-       ↓
-Database Updated
-       ↓
-Status = RECOVERED
-       ↓
-Dashboard Updated
-⚙️ Installation
-1. Clone the Repository
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd AI-Revenue-Recovery-Agent
-2. Create Virtual Environment
-python -m venv venv
-Windows
-venv\Scripts\activate
-Linux / macOS
-source venv/bin/activate
-3. Install Dependencies
-pip install -r requirements.txt
-🔑 Environment Variables
-
-Create a .env file in the project root.
-
-COHERE_API_KEY=your_cohere_api_key
-
-RAZORPAY_KEY_ID=your_razorpay_test_key_id
-
-RAZORPAY_KEY_SECRET=your_razorpay_test_key_secret
-
-RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
-⚠️ Security
-
-Never upload the .env file to GitHub.
-
-Only the .env.example file containing placeholder values should be committed.
-
-▶️ Run the Project
-
-Start the FastAPI server:
-
-uvicorn backend.main:app --reload
-
-The application will be available at:
-
-http://127.0.0.1:8000
-
-Open the dashboard using the dashboard route configured in the application.
-
-🧪 Testing
-
-The project can be tested using Razorpay Test Mode.
+The project can be tested using **Razorpay Test Mode**.
 
 A complete test scenario is:
 
+```text
 Create Test Payment
-       ↓
+        ↓
 Attempt Payment
-       ↓
+        ↓
 Payment Failed
-       ↓
+        ↓
 payment.failed Webhook
-       ↓
+        ↓
 ML Prediction
-       ↓
+        ↓
 Cohere Analysis
-       ↓
+        ↓
 Policy Validation
-       ↓
+        ↓
 Recovery Payment Link
-       ↓
-Retry Payment
-       ↓
+        ↓
+Customer Retries Payment
+        ↓
 Payment Successful
-       ↓
+        ↓
 payment_link.paid Webhook
-       ↓
+        ↓
 Payment RECOVERED
-📈 Payment Lifecycle
+```
 
-The system tracks the payment lifecycle through different states.
+The terminal logs provide visibility into the complete recovery process.
 
-FAILED
-   ↓
-PENDING_RECOVERY
-   ↓
-RECOVERY_LINK_CREATED
-   ↓
-Customer Pays
-   ↓
-RECOVERED
+---
 
-Depending on the AI and policy decision, a payment may also be escalated instead of attempting automated recovery.
+# 📸 Project Screenshots
 
-🔒 Security Considerations
-API credentials are stored using environment variables.
-.env is excluded from version control.
-Razorpay webhook signatures are verified.
-HMAC-SHA256 is used for webhook verification.
-Razorpay Test Mode is used for demonstration.
-Sensitive payment credentials are not included in the repository.
-🚀 Future Improvements
+## 1. Revenue Recovery Dashboard
+
+The dashboard provides an overview of recovered revenue, failed payments, recovery rate, and recent payment recovery activities.
+
+<p align="center">
+  <img src="screenshots/01-dashboard.png" alt="Revenue Recovery Dashboard" width="90%">
+</p>
+
+---
+
+## 2. Failed Payment
+
+When a payment fails, Razorpay sends the payment failure event to the backend through the webhook.
+
+<p align="center">
+  <img src="screenshots/02-failed-payment.png" alt="Failed Payment" width="48%">
+  <img src="screenshots/03-failed-payment.png" alt="Failed Payment Webhook" width="48%">
+</p>
+
+---
+
+## 3. AI-Based Payment Analysis
+
+The failed payment is analyzed using the Machine Learning recovery prediction model and Cohere AI to determine the most appropriate recovery strategy.
+
+<p align="center">
+  <img src="screenshots/04-ai-analysis.png" alt="AI Payment Analysis" width="90%">
+</p>
+
+---
+
+## 4. Recovery Payment Link
+
+Based on the AI decision and policy validation, the system can generate a Razorpay Payment Link for payment recovery.
+
+<p align="center">
+  <img src="screenshots/05-recovery-link.png" alt="Razorpay Recovery Payment Link" width="90%">
+</p>
+
+---
+
+## 5. Successful Payment
+
+The customer retries the failed payment using the generated Razorpay Payment Link.
+
+<p align="center">
+  <img src="screenshots/06-payment-success.png" alt="Successful Payment" width="90%">
+</p>
+
+---
+
+## 6. Payment Recovered
+
+After successful payment, Razorpay sends the `payment_link.paid` webhook and the system updates the payment status to `RECOVERED`.
+
+<p align="center">
+  <img src="screenshots/07-recovered-dashboard.png" alt="Recovered Payment Dashboard" width="48%">
+  <img src="screenshots/08-recovered-dashboard.png" alt="Recovered Payment" width="48%">
+</p>
+
+---
+
+# ⚙️ Installation
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/ayushtiwari1526/Razorpat-Track-3-AI-Revenue-Recovery-Agent.git
+cd Razorpat-Track-3-AI-Revenue-Recovery-Agent
+```
+
+> Note: The GitHub repository name contains `Razorpat` due to the repository name chosen during creation. The project itself is built for Razorpay.
+
+---
+
+## 2. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 🔐 Environment Variables
+
+Create a `.env` file in the project root.
+
+Use `.env.example` as a reference.
+
+Example:
+
+```env
+COHERE_API_KEY=your_cohere_api_key
+
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+
+RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
+```
+
+### ⚠️ Security
+
+Never commit your actual `.env` file or API keys to GitHub.
+
+The `.gitignore` file is configured to prevent sensitive files from being uploaded.
+
+---
+
+# ▶️ Run the Application
+
+Start the FastAPI server using:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+The application will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Open the dashboard:
+
+```text
+http://127.0.0.1:8000/dashboard
+```
+
+Open the test payment page:
+
+```text
+http://127.0.0.1:8000/test-payment
+```
+
+---
+
+# 🔗 Webhook Flow
+
+For local testing, the Razorpay webhook must be configured to reach the local backend through an appropriate public webhook endpoint/tunnel.
+
+The webhook endpoint used by the project is:
+
+```text
+POST /webhook/razorpay
+```
+
+The backend verifies the Razorpay webhook signature before processing the event.
+
+---
+
+# 📈 Recovery Metrics
+
+The dashboard calculates recovery metrics including:
+
+```text
+Total Recovered Revenue
+Failed Payments
+Recovered Payments
+Recovery Rate
+```
+
+The system also tracks payment-level recovery information such as:
+
+```text
+Recovery Probability
+AI Action
+Final Action
+Recovery Status
+Recovered Amount
+Recovered At
+```
+
+---
+
+# 🔒 Security Considerations
+
+The project includes several security considerations:
+
+- Razorpay webhook signature verification
+- API credentials stored through environment variables
+- `.env` excluded from Git
+- Test Mode used for payment testing
+- Database records maintained for payment tracking
+
+---
+
+# 🔮 Future Improvements
 
 Possible future improvements include:
 
-More advanced recovery prediction models
-Larger and more diverse payment datasets
-Real-time analytics
-Customer-specific recovery strategies
-Automated notification channels
-More granular business policies
-Model monitoring and performance tracking
-Production-grade database deployment
-Advanced agentic recovery workflows
-🎓 Project Context
+- Customer-level recovery history
+- Email/SMS/WhatsApp recovery notifications
+- Advanced customer segmentation
+- More ML features and model experimentation
+- Automated retry scheduling
+- Recovery strategy A/B testing
+- Production-grade authentication
+- Role-based dashboard access
+- Cloud database integration
+- Advanced analytics and reporting
+- Real-time recovery notifications
 
-This project was developed as a Major Project for the Razorpay Hiring Track 3.
+---
 
-The project focuses on applying Artificial Intelligence and Machine Learning to a practical fintech problem — automated payment recovery and revenue recovery.
+# 🎥 Demonstration
 
-It combines:
+The project was demonstrated using Razorpay Test Mode with the following scenario:
 
-Machine Learning
-        +
-Generative AI
-        +
-Business Rules
-        +
-Payment APIs
-        +
-Webhooks
-        +
-Backend Engineering
+```text
+Failed Payment
+      ↓
+Webhook Detection
+      ↓
+ML Prediction
+      ↓
+Cohere AI Analysis
+      ↓
+Recovery Decision
+      ↓
+Payment Link Generation
+      ↓
+Customer Retry
+      ↓
+Successful Payment
+      ↓
+payment_link.paid
+      ↓
+Payment RECOVERED
+```
 
-into a single end-to-end workflow.
+The complete working demonstration shows how an initially failed payment can move through the AI-powered recovery pipeline and finally become a recovered payment.
 
-👨‍💻 Author
+---
 
-Ayush Tiwari
+# 📌 Project Highlights
 
-B.Tech Computer Science Engineering
-Babu Banarasi Das University, Lucknow
+This project demonstrates the integration of:
 
-⭐ Project Goal
+**Machine Learning + Generative AI + Payment Gateway + Webhooks + Policy Engine + Database + Dashboard**
 
-The goal of the project is to turn failed payments into recoverable revenue through intelligent automation.
+It combines predictive analysis with AI-based reasoning to automate the payment recovery lifecycle.
 
-Built with Python, Machine Learning, Cohere AI and Razorpay.
+---
+
+# 👨‍💻 Author
+
+**Ayush Tiwari**
+
+B.Tech Computer Science Engineering Student
+
+Interested in:
+
+- Java
+- Python
+- Backend Development
+- AI/ML
+- Payment Systems
+- Full Stack Development
+
+---
+
+# 🏫 Academic / Training Context
+
+This project was developed as a major project for the **Razorpay Hiring Challenge – Track 3: AI Revenue Recovery Agent**, with the project work carried out as part of the academic/training environment.
+
+---
+
+# ⚠️ Disclaimer
+
+This project uses **Razorpay Test Mode** for demonstration and testing purposes.
+
+It is not intended to process real customer payments or production financial transactions without appropriate security, compliance, infrastructure, and authorization.
+
+---
+
+## ⭐ If you found this project interesting
+
+Feel free to explore the repository and the implementation of the AI-powered payment recovery workflow.
