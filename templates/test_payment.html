@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Test Payment | AI Revenue Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .header {
+            background: #101827;
+            color: white;
+            padding: 22px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #667085;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #d5dbe5;
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            border: none;
+
+            background: #2563eb;
+            color: white;
+
+            padding: 14px;
+            border-radius: 9px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .payment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-id {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .details {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .amount {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            background: #fff3cd;
+            color: #946200;
+        }
+
+        .pay-btn {
+            background: #16a34a;
+            color: white;
+
+            border: none;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: #15803d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #667085;
+        }
+
+        @media(max-width: 900px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div class="logo">
+        🤖 AI Revenue Recovery Agent
+    </div>
+
+    <a href="/dashboard" class="back">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+<div class="container">
+
+
+    <div class="title">
+
+        <h1>Test Payments</h1>
+
+        <p>
+            Create a new test payment or recover an existing failed payment.
+        </p>
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <!-- ========================= -->
+        <!-- NEW PAYMENT -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <h2>🆕 Make New Payment</h2>
+
+            <p style="color:#667085;">
+                Create a new Razorpay test payment.
+            </p>
+
+
+            <form action="/test-payment/new"
+                  method="post">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        value="100"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Payment Method
+                    </label>
+
+                    <select name="payment_method">
+
+                        <option value="upi">
+                            UPI
+                        </option>
+
+                        <option value="card">
+                            Card
+                        </option>
+
+                        <option value="netbanking">
+                            Net Banking
+                        </option>
+
+                        <option value="wallet">
+                            Wallet
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    💳 Create & Pay
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- FAILED PAYMENTS -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <h2>📋 Failed & Pending Payments</h2>
+
+            <p style="color:#667085;">
+                Select an existing payment to recover it.
+            </p>
+
+
+            <div class="payment-list">
+
+
+                {% if payments %}
+
+
+                    {% for payment in payments %}
+
+
+                    <div class="payment">
+
+
+                        <div class="payment-info">
+
+                            <div class="payment-id">
+
+                                {{ payment.payment_id }}
+
+                            </div>
+
+
+                            <div class="amount">
+
+                                ₹{{ "{:,.2f}".format(payment.amount or 0) }}
+
+                            </div>
+
+
+                            <div class="details">
+
+                                Method:
+                                {{ payment.payment_method or "N/A" }}
+
+                                <br>
+
+                                Reason:
+                                {{ payment.failure_reason or "N/A" }}
+
+                                <br>
+
+                                ML Probability:
+                                {% if payment.recovery_probability %}
+                                    {{ "%.2f"|format(
+                                        payment.recovery_probability * 100
+                                    ) }}%
+                                {% else %}
+                                    N/A
+                                {% endif %}
+
+                            </div>
+
+
+                            <br>
+
+
+                            <span class="status">
+
+                                {{ payment.status }}
+
+                            </span>
+
+                        </div>
+
+
+                        <form
+                            action="/test-payment/pay/{{ payment.payment_id }}"
+                            method="post"
+                        >
+
+                            <button
+                                type="submit"
+                                class="pay-btn">
+
+                                💳 PAY NOW
+
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <div class="empty">
+
+                        No failed or pending payments found.
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
