@@ -70,6 +70,69 @@ Dashboard Updated
 ```
 
 ---
+# 📸 Project Screenshots
+
+## 1. Revenue Recovery Dashboard
+
+The dashboard provides an overview of recovered revenue, failed payments, recovery rate, and recent payment recovery activities.
+
+<p align="center">
+  <img src="screenshots/01-dashboard.png" alt="Revenue Recovery Dashboard" width="90%">
+</p>
+
+---
+
+## 2. Failed Payment
+
+When a payment fails, Razorpay sends the payment failure event to the backend through the webhook.
+
+<p align="center">
+  <img src="screenshots/02-failed-payment.png" alt="Failed Payment" width="48%">
+  <img src="screenshots/03-failed-payment.png" alt="Failed Payment Webhook" width="48%">
+</p>
+
+---
+
+## 3. AI-Based Payment Analysis
+
+The failed payment is analyzed using the Machine Learning recovery prediction model and Cohere AI to determine the most appropriate recovery strategy.
+
+<p align="center">
+  <img src="screenshots/04-ai-analysis.png" alt="AI Payment Analysis" width="90%">
+</p>
+
+---
+
+## 4. Recovery Payment Link
+
+Based on the AI decision and policy validation, the system can generate a Razorpay Payment Link for payment recovery.
+
+<p align="center">
+  <img src="screenshots/05-recovery-link.png" alt="Razorpay Recovery Payment Link" width="90%">
+</p>
+
+---
+
+## 5. Successful Payment
+
+The customer retries the failed payment using the generated Razorpay Payment Link.
+
+<p align="center">
+  <img src="screenshots/06-payment-success.png" alt="Successful Payment" width="90%">
+</p>
+
+---
+
+## 6. Payment Recovered
+
+After successful payment, Razorpay sends the `payment_link.paid` webhook and the system updates the payment status to `RECOVERED`.
+
+<p align="center">
+  <img src="screenshots/07-recovered-dashboard.png" alt="Recovered Payment Dashboard" width="48%">
+  <img src="screenshots/08-recovered-dashboard.png" alt="Recovered Payment" width="48%">
+</p>
+
+---
 
 ## 🚀 Key Features
 
@@ -491,69 +554,7 @@ The terminal logs provide visibility into the complete recovery process.
 
 ---
 
-# 📸 Project Screenshots
 
-## 1. Revenue Recovery Dashboard
-
-The dashboard provides an overview of recovered revenue, failed payments, recovery rate, and recent payment recovery activities.
-
-<p align="center">
-  <img src="screenshots/01-dashboard.png" alt="Revenue Recovery Dashboard" width="90%">
-</p>
-
----
-
-## 2. Failed Payment
-
-When a payment fails, Razorpay sends the payment failure event to the backend through the webhook.
-
-<p align="center">
-  <img src="screenshots/02-failed-payment.png" alt="Failed Payment" width="48%">
-  <img src="screenshots/03-failed-payment.png" alt="Failed Payment Webhook" width="48%">
-</p>
-
----
-
-## 3. AI-Based Payment Analysis
-
-The failed payment is analyzed using the Machine Learning recovery prediction model and Cohere AI to determine the most appropriate recovery strategy.
-
-<p align="center">
-  <img src="screenshots/04-ai-analysis.png" alt="AI Payment Analysis" width="90%">
-</p>
-
----
-
-## 4. Recovery Payment Link
-
-Based on the AI decision and policy validation, the system can generate a Razorpay Payment Link for payment recovery.
-
-<p align="center">
-  <img src="screenshots/05-recovery-link.png" alt="Razorpay Recovery Payment Link" width="90%">
-</p>
-
----
-
-## 5. Successful Payment
-
-The customer retries the failed payment using the generated Razorpay Payment Link.
-
-<p align="center">
-  <img src="screenshots/06-payment-success.png" alt="Successful Payment" width="90%">
-</p>
-
----
-
-## 6. Payment Recovered
-
-After successful payment, Razorpay sends the `payment_link.paid` webhook and the system updates the payment status to `RECOVERED`.
-
-<p align="center">
-  <img src="screenshots/07-recovered-dashboard.png" alt="Recovered Payment Dashboard" width="48%">
-  <img src="screenshots/08-recovered-dashboard.png" alt="Recovered Payment" width="48%">
-</p>
-
----
 
 # ⚙️ Installation
 
