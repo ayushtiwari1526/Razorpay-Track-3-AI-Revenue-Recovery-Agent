@@ -81,6 +81,8 @@ Database Update
 RECOVERED
        ↓
 Dashboard Updated
+```
+
 🔄 Project Flow
 
 The complete system works through the following stages:
